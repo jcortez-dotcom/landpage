@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicita Información - Akdemia Edge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: 'Montserrat', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px 0 rgba(11, 23, 39, 0.11);
+      padding: 2.7rem 2rem 2rem;
+      width: 100%;
+      max-width: 430px;
+      animation: fadein 0.7s;
+    }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .container h2 {
+      color: #08347c;
+      margin-bottom: 14px;
+      font-size: 1.69rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .container p {
+      color: #42526e;
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      margin-top: 0.8em;
+      color: #08347c;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 7px;
+      border: 1.3px solid #d3e2fb;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #f9fafc;
+      transition: border 0.2s;
+      margin-bottom: 5px;
+    }
+    input:focus, select:focus {
+      border-color: #08347c;
+      outline: none;
+      background: #f2f8ff;
+    }
+    .error {
+      color: #d41a1a;
+      font-size: 0.9em;
+      margin-bottom: 2px;
+      margin-top: 2px;
+      display: none;
+    }
+    .error.active {
+      display: block;
+    }
+    .success {
+      color: #08347c;
+      background: #d6f1fc;
+      border-radius: 6px;
+      text-align: center;
+      padding: 14px;
+      margin-bottom: 5px;
+      font-weight: 600;
+      font-size: 1.08em;
+      display: none;
+    }
+    .success.active {
+      display: block;
+    }
+    button {
+      width: 100%;
+      background: linear-gradient(90deg,#08347c 80%,#3da8ff 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 0;
+      font-size: 1.13rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 16px 0 0;
+      box-shadow: 0 2px 4px #08347c14;
+      letter-spacing: 0.5px;
+      transition: background 0.23s;
+    }
+    button:disabled { opacity: 0.45; cursor:not-allowed;}
+    button:hover {
+      background: linear-gradient(90deg,#001d4c 80%,#2494e6 100%);
+    }
+    .powered {
+      text-align: center;
+      color: #98aac5;
+      font-size: 0.93rem;
+      margin-top: 21px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Solicita Información</h2>
+    <p>Completa los datos del colegio y tu contacto, te responderemos a la brevedad.</p>
+    <div class="success" id="successMessage">¡Tu solicitud ha sido enviada correctamente!</div>
+    <form id="akdemiaForm" novalidate autocomplete="off">
+      <label for="colegio">Nombre del Colegio *</label>
+      <input type="text" id="colegio" name="colegio" required>
+      <div class="error" id="errorcolegio">Este campo es obligatorio.</div>
+      
+      <label for="ubicacion">Ubicación *</label>
+      <input type="text" id="ubicacion" name="ubicacion" placeholder="Ciudad, Estado o Región" required>
+      <div class="error" id="errorubicacion">Este campo es obligatorio.</div>
+      
+      <label for="rango_alumnos">Cantidad de alumnos *</label>
+      <select id="rango_alumnos" name="rango_alumnos" required>
+        <option value="">Selecciona un rango</option>
+        <option value="menos_90">Menos de 90</option>
+        <option value="91_300">91 - 300</option>
+        <option value="301_600">301 - 600</option>
+        <option value="601_900">601 - 900</option>
+        <option value="mas_900">Más de 900</option>
+      </select>
+      <div class="error" id="errorrango">Selecciona un rango de alumnos.</div>
+      
+      <label for="nombre">Nombre y Apellido *</label>
+      <input type="text" id="nombre" name="nombre" required>
+      <div class="error" id="errornombre">Este campo es obligatorio.</div>
+      
+      <label for="correo">Correo electrónico *</label>
+      <input type="email" id="correo" name="correo" required>
+      <div class="error" id="errorcorreo">Ingresa un correo electrónico válido.</div>
+      
+      <label for="telefono">Teléfono celular *</label>
+      <input type="tel" id="telefono" name="telefono" pattern="[0-9\s\-\+\(\)]*" placeholder="Ej: +58 412 1234567" required>
+      <div class="error" id="errortelefono">Ingresa un número válido.</div>
+      
+      <label for="cargo">Cargo en el Colegio *</label>
+      <input type="text" id="cargo" name="cargo" required>
+      <div class="error" id="errorcargo">Este campo es obligatorio.</div>
+      
+      <button type="submit" id="submitBtn">Enviar Solicitud</button>
+    </form>
+    <div class="powered">
+      Powered by <b>Akdemia</b>
+    </div>
+  </div>
+  <script>
+    // Cambia este endpoint por el tuyo (el de tu Apps Script Web App)
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxxxxxx/exec";
+    document.getElementById('akdemiaForm').addEventListener('submit', async function(event) {
+      event.preventDefault();
+      let valid = true;
+      let fields = [
+        {id: 'colegio', error: 'errorcolegio'},
+        {id: 'ubicacion', error: 'errorubicacion'},
+        {id: 'rango_alumnos', error: 'errorrango'},
+        {id: 'nombre', error: 'errornombre'},
+        {id: 'correo', error: 'errorcorreo'},
+        {id: 'telefono', error: 'errortelefono'},
+        {id: 'cargo', error: 'errorcargo'}
+      ];
+
+      // Borrar errores previos
+      fields.forEach(f => document.getElementById(f.error).classList.remove('active'));
+      document.getElementById('successMessage').classList.remove('active');
+
+      // Validación
+      fields.forEach(f => {
+        const value = document.getElementById(f.id).value.trim();
+        if(!value || (f.id === 'rango_alumnos' && value === '')) {
+          valid = false;
+          document.getElementById(f.error).classList.add('active');
+        }
+        if(f.id === 'correo' && value) {
+          const reCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if(!reCorreo.test(value)) {
+            valid = false;
+            document.getElementById(f.error).textContent = 'Ingresa un correo electrónico válido.'
+            document.getElementById(f.error).classList.add('active');
+          }
+        }
+        if(f.id === 'telefono' && value) {
+          const reTelefono = /^(\+?\d{1,4}[\s\-]?)?(\d{2,4}[\s\-]?)?\d{6,10}$/;
+          if(!reTelefono.test(value.replace(/[\(\)]+/g,''))) {
+            valid = false;
+            document.getElementById(f.error).textContent = 'Ingresa un número válido.'
+            document.getElementById(f.error).classList.add('active');
+          }
+        }
+      });
+
+      if(!valid) return;
+
+      // Deshabilita botón
+      document.getElementById('submitBtn').disabled = true;
+
+      // Envía datos a Google Sheets
+      let formData = new FormData();
+      formData.append("colegio", document.getElementById('colegio').value);
+      formData.append("ubicacion", document.getElementById('ubicacion').value);
+      formData.append("rango_alumnos", document.getElementById('rango_alumnos').options[document.getElementById('rango_alumnos').selectedIndex].text);
+      formData.append("nombre", document.getElementById('nombre').value);
+      formData.append("correo", document.getElementById('correo').value);
+      formData.append("telefono", document.getElementById('telefono').value);
+      formData.append("cargo", document.getElementById('cargo').value);
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: formData
+        });
+        if(response.ok) {
+          document.getElementById('successMessage').classList.add('active');
+          document.getElementById('akdemiaForm').reset();
+        } else {
+          throw new Error('Error al enviar datos');
+        }
+      } catch (e) {
+        alert('Error al enviar la solicitud. Intenta de nuevo.');
+      } finally {
+        document.getElementById('submitBtn').disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
